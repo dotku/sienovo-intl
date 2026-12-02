@@ -166,6 +166,14 @@ export default function Products() {
             );
           })}
         </div>
+        <div className="mt-12 text-center">
+          <Link
+            href="/products"
+            className="inline-block border border-gray-300 hover:border-accent hover:text-accent text-gray-800 px-8 py-3 rounded font-medium transition-colors"
+          >
+            {t.viewCatalog || "Browse the full catalog"}
+          </Link>
+        </div>
       </div>
     </section>
   );

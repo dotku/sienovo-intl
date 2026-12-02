@@ -37,7 +37,7 @@ export default function Header() {
     { href: "/#scenarios", label: t.industries },
     { href: "/#cases", label: t.cases },
     { href: "/#process", label: t.process },
-    { href: "/#products", label: t.products },
+    { href: "/products", label: t.products },
     { href: blogHref, label: t.blog },
     { href: pressHref, label: t.press || "Press" },
     { href: careersHref, label: t.careers },

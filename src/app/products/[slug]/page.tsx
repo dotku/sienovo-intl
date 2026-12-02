@@ -8,6 +8,7 @@ import { SITE_URL } from "@/lib/site";
 import { PRODUCT_MEDIA } from "@/lib/product-media";
 import ProductMediaGallery from "@/components/ProductMediaGallery";
 import X300Landing from "@/components/x300/X300Landing";
+import { CATALOG, CATALOG_CATEGORIES, catalogSlugs } from "@/lib/catalog";
 
 export const revalidate = 3600;
 
@@ -23,9 +24,16 @@ async function getProduct(slug: string) {
   });
 }
 
+// Catalog items list siblings in the same category; featured products list
+// the other featured products, not the whole catalog.
 async function getOtherProducts(slug: string) {
+  const entry = CATALOG[slug];
+  const all = catalogSlugs();
+  const scope = entry
+    ? { in: all.filter((s) => s !== slug && CATALOG[s].category === entry.category).slice(0, 8) }
+    : { notIn: [...all, slug] };
   return prisma.product.findMany({
-    where: { active: true, NOT: { slug } },
+    where: { active: true, slug: scope },
     select: { id: true, name: true, slug: true, description: true },
     orderBy: { createdAt: "asc" },
   });
@@ -98,9 +106,15 @@ export default async function ProductDetailPage({
   const otherProducts = await getOtherProducts(slug);
   const url = `${SITE_URL}/products/${product.slug}`;
   const media = PRODUCT_MEDIA[product.slug];
+  const catalog = CATALOG[product.slug];
+  const catalogCategory = catalog
+    ? CATALOG_CATEGORIES.find((c) => c.id === catalog.category)
+    : undefined;
   const image = media
     ? [media.hero, media.og, ...media.gallery.filter((g) => !g.illustrative).map((g) => g.src)].map((s) => `${SITE_URL}${s}`)
-    : product.image || `${SITE_URL}/images/pptx/aibox-sg8.png`;
+    : catalog?.image
+      ? `${SITE_URL}${catalog.image}`
+      : product.image || `${SITE_URL}/images/pptx/aibox-sg8.png`;
 
   // Google Rich Results requires Product schema to declare at least one of
   // `offers` / `review` / `aggregateRating`. These are B2B industrial boxes
@@ -120,7 +134,7 @@ export default async function ProductDetailPage({
       `${product.name} — edge AI computing solution by Sienovo.`,
     image,
     brand: { "@type": "Brand", name: "Sienovo" },
-    category: media?.category ?? "Edge AI Computing",
+    category: media?.category ?? catalogCategory?.name ?? "Edge AI Computing",
     url,
     offers: {
       "@type": "Offer",
@@ -142,7 +156,7 @@ export default async function ProductDetailPage({
         "@type": "ListItem",
         position: 2,
         name: "Products",
-        item: `${SITE_URL}/#products`,
+        item: `${SITE_URL}/products`,
       },
       { "@type": "ListItem", position: 3, name: product.name, item: url },
     ],
@@ -174,7 +188,7 @@ export default async function ProductDetailPage({
                 Home
               </Link>
               <span>/</span>
-              <Link href="/#products" className="hover:text-accent">
+              <Link href="/products" className="hover:text-accent">
                 Products
               </Link>
               <span>/</span>
@@ -186,25 +200,44 @@ export default async function ProductDetailPage({
         <section className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white">
           <div
             className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 ${
-              media ? "grid md:grid-cols-2 gap-10 items-center" : ""
+              media || catalog?.image ? "grid md:grid-cols-2 gap-10 items-center" : ""
             }`}
           >
             <div className="max-w-3xl">
+              {catalogCategory && (
+                <p className="text-accent font-semibold text-sm uppercase tracking-wider mb-4">
+                  {catalogCategory.name}
+                </p>
+              )}
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
                 {product.name}
+                {catalog && (
+                  <span className="block mt-2 text-2xl md:text-3xl font-semibold text-gray-300">
+                    {catalog.title}
+                  </span>
+                )}
               </h1>
               <p className="text-lg md:text-xl text-gray-300 leading-relaxed">
                 {product.description}
               </p>
               <div className="mt-8 flex flex-col sm:flex-row gap-4">
-                <a
-                  href="https://calendly.com/sienovo"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-accent hover:bg-red-700 text-white px-8 py-3 rounded font-medium text-center transition-colors"
-                >
-                  Request a Demo
-                </a>
+                {catalog ? (
+                  <a
+                    href="#contact"
+                    className="bg-accent hover:bg-red-700 text-white px-8 py-3 rounded font-medium text-center transition-colors"
+                  >
+                    Request a Quote
+                  </a>
+                ) : (
+                  <a
+                    href="https://calendly.com/sienovo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-accent hover:bg-red-700 text-white px-8 py-3 rounded font-medium text-center transition-colors"
+                  >
+                    Request a Demo
+                  </a>
+                )}
                 <a
                   href="#specs"
                   className="border border-gray-500 hover:border-white text-white px-8 py-3 rounded font-medium text-center transition-colors"
@@ -225,8 +258,54 @@ export default async function ProductDetailPage({
                 />
               </div>
             )}
+            {!media && catalog?.image && (
+              <div className="flex justify-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={catalog.image}
+                  alt={`${product.name} ${catalog.title}`}
+                  className="w-full max-w-md rounded-lg bg-white"
+                />
+              </div>
+            )}
           </div>
         </section>
+
+        {catalog && (catalog.features.length > 0 || catalog.images.length > 1) && (
+          <section className="py-16 bg-gray-50">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10 items-start">
+              <div>
+                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">Key Features</h2>
+                <ul className="space-y-2 text-gray-700">
+                  {catalog.features.map((f) => (
+                    <li key={f} className="flex gap-2">
+                      <span className="text-accent shrink-0" aria-hidden>▪</span>
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-6 text-sm text-gray-500">
+                  Need different interfaces, a different size or a wider temperature range? We adapt
+                  this design to your requirement.
+                </p>
+              </div>
+              {catalog.images.length > 1 && (
+                <div className="grid gap-4">
+                  {catalog.images.slice(1).map((src) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      key={src}
+                      src={src}
+                      alt={`${product.name} additional view`}
+                      loading="lazy"
+                      className="w-full max-w-md rounded-lg border border-gray-200 bg-white"
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        )}
 
         {media && media.gallery.length > 0 && (
           <section id="gallery" className="py-20 bg-gray-50">
@@ -264,7 +343,7 @@ export default async function ProductDetailPage({
                         key={item.id}
                         className="flex px-5 py-3 text-sm"
                       >
-                        <span className="w-32 shrink-0 font-medium text-gray-500">
+                        <span className="w-32 shrink-0 font-medium text-gray-500 break-words pr-3">
                           {item.label}
                         </span>
                         <span className="text-gray-900">{item.value}</span>

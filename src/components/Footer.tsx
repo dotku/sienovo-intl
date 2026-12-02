@@ -27,7 +27,7 @@ export default function Footer() {
               <li><Link href="/#features" className="hover:text-white transition-colors">{nav.services}</Link></li>
               <li><Link href="/#scenarios" className="hover:text-white transition-colors">{nav.industries}</Link></li>
               <li><Link href="/#cases" className="hover:text-white transition-colors">{nav.cases}</Link></li>
-              <li><Link href="/#products" className="hover:text-white transition-colors">{nav.products}</Link></li>
+              <li><Link href="/products" className="hover:text-white transition-colors">{nav.products}</Link></li>
               <li><a href={blogHref} className="hover:text-white transition-colors">{nav.blog}</a></li>
               <li><a href={careersHref} className="hover:text-white transition-colors">{nav.careers}</a></li>
               <li><a href={pressHref} className="hover:text-white transition-colors">{nav.press || "Press"}</a></li>
