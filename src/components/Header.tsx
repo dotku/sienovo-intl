@@ -30,16 +30,17 @@ export default function Header() {
   const pressHref = locale === "zh" ? "/zh/press" : "/press";
   const blogHref = locale === "zh" ? "/zh/blog" : "/blog";
   const contactHref = locale === "zh" ? "/zh/contact" : "/contact";
+  const careersHref = locale === "zh" ? "/zh/careers" : "/careers";
 
   const NAV_ITEMS = [
-    { href: "/#products", label: t.products },
-    { href: "/#features", label: t.features },
-    { href: "/#scenarios", label: t.scenarios },
+    { href: "/#features", label: t.services },
+    { href: "/#scenarios", label: t.industries },
     { href: "/#cases", label: t.cases },
-    { href: "/#specs", label: t.specs },
-    { href: "/#platform", label: t.platform },
+    { href: "/#process", label: t.process },
+    { href: "/#products", label: t.products },
     { href: blogHref, label: t.blog },
     { href: pressHref, label: t.press || "Press" },
+    { href: careersHref, label: t.careers },
     { href: contactHref, label: t.contact || (locale === "zh" ? "联系" : "Contact") },
   ];
 

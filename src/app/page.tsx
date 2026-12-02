@@ -9,8 +9,8 @@ import Footer from "@/components/Footer";
 // Below-the-fold sections — server-rendered (SSR=true so SEO/LCP unaffected)
 // but split into separate JS chunks. This shrinks the initial hydration
 // payload by keeping these out of the main page chunk.
-const ProductGallery = dynamic(() => import("@/components/ProductGallery"));
-const Specs = dynamic(() => import("@/components/Specs"));
+const CaseStudies = dynamic(() => import("@/components/CaseStudies"));
+const Process = dynamic(() => import("@/components/Process"));
 const Scenarios = dynamic(() => import("@/components/Scenarios"));
 const Cases = dynamic(() => import("@/components/Cases"));
 const Platform = dynamic(() => import("@/components/Platform"));
@@ -22,12 +22,12 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Products />
         <Features />
-        <ProductGallery />
         <Scenarios />
+        <CaseStudies />
+        <Process />
+        <Products />
         <Cases />
-        <Specs />
         <Platform />
         <LatestInsights locale="en" />
         <CTA />

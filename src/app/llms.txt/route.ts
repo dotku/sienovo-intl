@@ -11,24 +11,38 @@ export async function GET() {
 
   const content = `# Sienovo International
 
-> Exclusive global distributor for intelligent edge AI computing solutions.
+> Electronics technology solutions provider: custom embedded hardware, firmware and manufacturing for equipment makers.
 
 ## About
 
-Sienovo is a technology company based in San Francisco, CA, specializing in intelligent edge AI computing hardware and solutions. We are the exclusive global distributor for the INT-AIBOX-P-8, a high-performance, low-power edge AI analytics device powered by domestic TPU CV186AH.
+Sienovo is an electronics technology solutions provider. We do not primarily sell catalog products; we design and build the electronics inside other companies' equipment. One team covers requirement review, schematic and PCB design, firmware and BSP, mechanical and enclosure design, compliance testing, and manufacturing.
 
-## Products
+## Services
 
-- **INT-AIBOX-P-8**: Intelligent Edge AI Analytics Box
-  - 7.2 TOPS INT8 computing power
-  - 8-channel HD video analytics
-  - 40+ built-in AI algorithms
-  - Domestic TPU CV186AH processor
-  - Applications: smart city, industrial inspection, traffic monitoring, perimeter security
+- Custom hardware design (ODM): boards, modules, fanless computers, panel PCs, adapted from 400+ existing designs or designed from scratch
+- Firmware, BSP and OS bring-up: Linux, QNX, VxWorks, Windows Embedded, RTOS
+- Mechanical and enclosure design
+- Compliance and reliability testing with an in-house EMC lab
+- Manufacturing and quality control on our own SMT line
+- Long-lifecycle supply and spares
+
+## Industries
+
+Rail transit, power and energy (substation, DCS, wind), oil and gas, medical devices, logistics and industrial automation, and edge AI vision.
+
+## Technology
+
+- Processors: x86 (Intel and custom low-power SoCs), ARM and DSP+ARM (TI), FPGA (Xilinx and Chinese-made alternatives), AI accelerators
+- Form factors: PC/104, 3.5-inch SBC, COM Express, SOM modules and carrier boards, PICMG cards, fanless box computers, panel PCs
+- Wide-temperature designs down to -55 C and up to +105 C; x86 boards under 3 W
+
+## Reference Platforms
+
+Existing hardware that can be used as is or adapted, including the INT-AIBOX edge AI analytics boxes (up to 8/16 channels, 40+ built-in algorithms), IoT gateways, AI servers and industrial controllers.
 
 ## Key Pages
 
-- [Home](${siteUrl}) — Product overview, features, specifications
+- [Home](${siteUrl}) — Services, industries, case studies, reference platforms
 - [Blog](${siteUrl}/blog) — Technical articles on embedded systems, edge AI, FPGA, ARM platforms
 - [RSS Feed](${siteUrl}/blog/rss.xml)
 

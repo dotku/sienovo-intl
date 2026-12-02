@@ -1,16 +1,6 @@
 "use client";
 
-import Image from "next/image";
 import { useI18n } from "@/lib/i18n/context";
-
-const IMAGES = [
-  "/images/pptx/scene-community.png",
-  "/images/pptx/scene-gasstation.png",
-  "/images/pptx/scene-construction.png",
-  "/images/pptx/scene-park.png",
-  "/images/pptx/scene-liquor.png",
-  "/images/pptx/scene-waste.png",
-];
 
 export default function Scenarios() {
   const { dict } = useI18n();
@@ -27,22 +17,14 @@ export default function Scenarios() {
           {t.items.map((scenario: { name: string; description: string; algorithms: string[] }, i: number) => (
             <div
               key={i}
-              className="bg-white rounded-lg overflow-hidden border border-gray-100 hover:shadow-md transition-shadow group"
+              className="bg-white rounded-lg overflow-hidden border border-gray-200 border-t-2 border-t-accent hover:shadow-md transition-shadow"
             >
-              <div className="relative aspect-[16/10] overflow-hidden">
-                <Image
-                  src={IMAGES[i]}
-                  alt={scenario.name}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
               <div className="p-6">
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">{scenario.name}</h3>
                 <p className="text-sm text-gray-500 mb-4">{scenario.description}</p>
                 <div className="flex flex-wrap gap-2">
                   {scenario.algorithms.map((algo: string) => (
-                    <span key={algo} className="text-xs bg-red-50 text-accent px-2 py-1 rounded">
+                    <span key={algo} className="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">
                       {algo}
                     </span>
                   ))}

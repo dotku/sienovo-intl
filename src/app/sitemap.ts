@@ -120,6 +120,7 @@ async function topTierSitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/blog/all`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
     { url: `${SITE_URL}/press`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/careers`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
   ];
 
   let productEntries: MetadataRoute.Sitemap = [];
@@ -156,6 +157,7 @@ function zhLongTailSitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${SITE_URL}/zh/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/zh/press`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${SITE_URL}/zh/careers`, lastModified: now, changeFrequency: "weekly", priority: 0.5 },
   ];
 }
 

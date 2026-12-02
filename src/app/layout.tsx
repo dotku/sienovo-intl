@@ -31,30 +31,31 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Sienovo | Edge AI Computing for Industrial Video Analytics",
+    default: "Sienovo | Electronics Technology Solutions Provider",
     template: "%s | Sienovo",
   },
   description:
-    "Edge AI computing for industrial video analytics. INT-AIBOX series with up to 12 TOPS, 8/16-channel HD video, and 40+ built-in AI algorithms ready to deploy.",
+    "Sienovo is an electronics technology solutions provider. We design and manufacture custom embedded hardware, firmware and systems for equipment makers in rail, power, medical, logistics and edge AI.",
   keywords: [
+    "electronics technology solutions",
+    "embedded hardware design",
+    "ODM",
+    "custom embedded board",
+    "industrial computer",
+    "fanless computer",
+    "PC/104",
+    "COM Express",
     "edge AI",
     "video analytics",
-    "AI computing box",
-    "industrial AI",
-    "smart monitoring",
-    "INT-AIBOX",
     "Sienovo",
-    "edge computing",
-    "AI algorithms",
-    "computer vision",
+    "电子产品技术解决方案",
+    "嵌入式定制",
     "边缘AI",
-    "视频分析",
-    "智能监控",
   ],
   openGraph: {
-    title: "Sienovo | Edge AI Computing Solutions",
+    title: "Sienovo | Electronics Technology Solutions Provider",
     description:
-      "Intelligent edge AI computing solutions for industrial video analytics. 40+ built-in AI algorithms, fanless design, industrial-grade reliability.",
+      "Custom embedded hardware, firmware and manufacturing for equipment makers in rail, power, medical, logistics and edge AI.",
     siteName: "Sienovo",
     type: "website",
     url: siteUrl,
@@ -62,19 +63,19 @@ export const metadata: Metadata = {
     alternateLocale: "zh_CN",
     images: [
       {
-        url: "/images/pptx/aibox-sg8.png",
-        width: 1200,
-        height: 630,
-        alt: "INT-AIBOX-P-8 Edge AI Computing Box",
+        url: "/images/home/hero.jpg",
+        width: 1920,
+        height: 1080,
+        alt: "Edge computing hardware engineered by Sienovo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sienovo | Edge AI Computing Solutions",
+    title: "Sienovo | Electronics Technology Solutions Provider",
     description:
-      "Intelligent edge AI computing solutions for industrial video analytics. 40+ built-in AI algorithms.",
-    images: ["/images/pptx/aibox-sg8.png"],
+      "Custom embedded hardware, firmware and manufacturing for equipment makers.",
+    images: ["/images/home/hero.jpg"],
   },
   alternates: {
     canonical: "/",
@@ -134,7 +135,7 @@ export default function RootLayout({
               url: siteUrl,
               logo: `${siteUrl}/images/pptx/aibox-sg8.png`,
               description:
-                "Intelligent edge AI computing solutions for industrial video analytics.",
+                "Electronics technology solutions provider: custom embedded hardware, firmware and manufacturing for equipment makers.",
               address: {
                 "@type": "PostalAddress",
                 streetAddress: "600 California St",

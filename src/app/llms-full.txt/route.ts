@@ -21,14 +21,23 @@ ${p.content.substring(0, 1000)}
 
   const content = `# Sienovo International — Full Content
 
-> Exclusive global distributor for intelligent edge AI computing solutions.
+> Electronics technology solutions provider: custom embedded hardware, firmware and manufacturing for equipment makers.
 > Website: ${siteUrl}
 
 ## Company Overview
 
-Sienovo is a technology company headquartered in San Francisco, CA. We specialize in intelligent edge AI computing hardware and industrial embedded solutions. As the exclusive global distributor for advanced edge AI devices, we serve industries including smart city infrastructure, industrial automation, transportation, and security.
+Sienovo is an electronics technology solutions provider. We design and build the electronics inside other companies' equipment: custom boards, modules, fanless computers and panel PCs, together with firmware, enclosure design, compliance testing and manufacturing. We serve equipment makers in rail transit, power and energy, oil and gas, medical devices, logistics and automation, and edge AI vision.
 
-### Core Product: INT-AIBOX-P-8
+### Services
+
+- Custom hardware design (ODM), adapted from 400+ existing designs or from scratch
+- Firmware, BSP and OS bring-up (Linux, QNX, VxWorks, Windows Embedded, RTOS)
+- Mechanical and enclosure design
+- Compliance and reliability testing with an in-house EMC lab
+- Manufacturing on our own SMT line under an ISO 9001 quality system
+- Long-lifecycle supply and spares
+
+### Reference Platform: INT-AIBOX-P-8
 
 The INT-AIBOX-P-8 is an Intelligent Edge AI Analytics Box featuring:
 - **Processor**: Domestic TPU CV186AH

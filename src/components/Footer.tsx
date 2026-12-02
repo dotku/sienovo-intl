@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import NewsletterSignup from "./NewsletterSignup";
 import { useI18n } from "@/lib/i18n/context";
 
@@ -10,6 +11,7 @@ export default function Footer() {
   const blogHref = locale === "zh" ? "/zh/blog" : "/blog";
   const pressHref = locale === "zh" ? "/zh/press" : "/press";
   const contactHref = locale === "zh" ? "/zh/contact" : "/contact";
+  const careersHref = locale === "zh" ? "/zh/careers" : "/careers";
 
   return (
     <footer className="bg-gray-900 text-gray-400 border-t border-gray-800">
@@ -22,11 +24,12 @@ export default function Footer() {
           <div>
             <p className="font-semibold text-white mb-3 text-sm">{t.product}</p>
             <ul className="space-y-2 text-sm">
-              <li><a href="#features" className="hover:text-white transition-colors">{nav.features}</a></li>
-              <li><a href="#scenarios" className="hover:text-white transition-colors">{nav.scenarios}</a></li>
-              <li><a href="#specs" className="hover:text-white transition-colors">{nav.specs}</a></li>
-              <li><a href="#platform" className="hover:text-white transition-colors">{nav.platform}</a></li>
+              <li><Link href="/#features" className="hover:text-white transition-colors">{nav.services}</Link></li>
+              <li><Link href="/#scenarios" className="hover:text-white transition-colors">{nav.industries}</Link></li>
+              <li><Link href="/#cases" className="hover:text-white transition-colors">{nav.cases}</Link></li>
+              <li><Link href="/#products" className="hover:text-white transition-colors">{nav.products}</Link></li>
               <li><a href={blogHref} className="hover:text-white transition-colors">{nav.blog}</a></li>
+              <li><a href={careersHref} className="hover:text-white transition-colors">{nav.careers}</a></li>
               <li><a href={pressHref} className="hover:text-white transition-colors">{nav.press || "Press"}</a></li>
               <li><a href={contactHref} className="hover:text-white transition-colors">{nav.contact || (locale === "zh" ? "联系我们" : "Contact")}</a></li>
             </ul>
