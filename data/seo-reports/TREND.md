@@ -1,6 +1,6 @@
 # SEO trend (auto-generated, do not edit)
 
-_Latest update: 2026-12-14T16:03:32.697Z_
+_Latest update: 2026-12-15T20:41:19.184Z_
 
 ## Daily search analytics (28-day rolling window per row)
 
@@ -199,6 +199,7 @@ _Latest update: 2026-12-14T16:03:32.697Z_
 | 2026-12-10 | 0 | 28 | 0.00% | 13 |
 | 2026-12-11 | 0 | 26 | 0.00% | 13 |
 | 2026-12-12 | 0 | 26 | 0.00% | 13 |
+| 2026-12-13 | 0 | 26 | 0.00% | 13 |
 
 ## Indexing coverage trend
 
@@ -397,6 +398,7 @@ _Latest update: 2026-12-14T16:03:32.697Z_
 | 2026-12-12 | 2/3 | 67% | ~0 |
 | 2026-12-13 | 2/3 | 67% | ~0 |
 | 2026-12-14 | 2/3 | 67% | ~0 |
+| 2026-12-15 | 2/3 | 67% | ~0 |
 
 ---
-193 daily snapshots · 193 coverage snapshots
+194 daily snapshots · 194 coverage snapshots
