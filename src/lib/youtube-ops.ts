@@ -3,7 +3,8 @@
 
 export type OpsRun = { workflow: string; event: string; status: string; conclusion: string | null; at: string; url: string };
 export type OpsDaily = { date: string; theme: string; title: string; duration: number; clips: number; video: string | null; buffer: string | null; script: boolean };
-export type OpsX300 = { slug: string; date: string; title: string; video: string | null; posted: string | null; buffer: string | null };
+export type OpsX300 = { slug: string; date: string; title: string; video: string | null; posted: string | null; buffer: string | null;
+  youtube?: { id: string; views: number; likes: number; at: string } | null };
 export type OpsVideo = { id: string; title: string; published: string; short: boolean; views: number; likes: number };
 export type OpsStatus = {
   generated: string;
@@ -11,6 +12,8 @@ export type OpsStatus = {
   videos: OpsVideo[];
   daily: OpsDaily[];
   x300: OpsX300[];
+  /** 每天（太平洋时间）X300 视频累计播放 */
+  x300Views?: Record<string, number>;
   upcoming: { date: string; kind: "x300" | "daily"; theme?: string; label: string; done: boolean }[];
   runs: OpsRun[];
   runsError: string | null;
