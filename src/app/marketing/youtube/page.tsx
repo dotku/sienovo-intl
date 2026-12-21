@@ -93,7 +93,6 @@ function Dashboard({ d, now }: { d: OpsStatus; now: number }) {
   const openFails = recentFails.filter((f) => !d.runs.some((r) => r.workflow === f.workflow && r.conclusion === "success" && r.at > f.at));
   const running = d.runs.filter((r) => r.status !== "completed");
   const xDone = d.x300.filter((e) => e.posted).length;
-  const xLate = d.x300.filter((e) => !e.posted && e.date < today);
   const used = Object.entries(d.footage.byCategory).filter(([k]) => !["trade_show", "other"].includes(k));
   const usable = used.reduce((s, [, c]) => s + c.clips, 0), usedN = used.reduce((s, [, c]) => s + c.used, 0);
 
@@ -112,7 +111,7 @@ function Dashboard({ d, now }: { d: OpsStatus; now: number }) {
           <a href={`https://www.youtube.com/${YT_CHANNEL.handle}`} {...ext} className="text-sm font-normal text-blue-700">{YT_CHANNEL.handle}</a>
         </p>
         <p className="text-[13px] text-gray-500">
-          每日 08:00 PT 自动发一条工厂实拍 Short（6 个主题轮换）· X300 运动相机推广系列每周一三五 · 发布走 Buffer（robotics 账号）
+          每天自动发 1 条：X300 运动相机系列优先（06:00 PT），系列发完后恢复工厂实拍 Short（08:00 PT，6 个主题轮换）· 发布走 Buffer（robotics 账号）
         </p>
         <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
           <a className="text-blue-700" href={`https://studio.youtube.com/channel/${YT_CHANNEL.id}`} {...ext}>YouTube Studio</a>
@@ -127,7 +126,7 @@ function Dashboard({ d, now }: { d: OpsStatus; now: number }) {
         <Stat label="自动化失败" value={openFails.length} sub={openFails.length ? "近 3 天，未恢复" : running.length ? "有任务正在运行" : "无"} tone={openFails.length ? "bad" : undefined} />
         <Stat label="最近 15 条播放" value={num(views15)} sub="来自频道 RSS" />
         <Stat label="单条最高" value={top ? num(top.views) : "—"} sub={top?.title.replace(/#shorts/i, "").slice(0, 22)} />
-        <Stat label="X300 系列" value={`${xDone}/${d.x300.length}`} sub={xLate.length ? `${xLate.length} 集逾期未发` : "按计划"} tone={xLate.length ? "warn" : undefined} />
+        <Stat label="X300 系列" value={`${xDone}/${d.x300.length}`} sub={d.x300.length - xDone <= 5 ? `只剩 ${d.x300.length - xDone} 集，需要补新集` : `还剩 ${d.x300.length - xDone} 集`} tone={d.x300.length - xDone <= 5 ? "warn" : undefined} />
         <Stat label="素材已用" value={`${usedN}/${usable}`} sub="可用片段（不含展会/其他）" />
       </div>
 
@@ -144,14 +143,14 @@ function Dashboard({ d, now }: { d: OpsStatus; now: number }) {
         </div>
       )}
 
-      <Section title="接下来 7 天" hint="太平洋时间 · 每日 Short 主题按日期轮换">
+      <Section title="接下来 7 天" hint="太平洋时间 · 每天 1 条（Buffer 限额），X300 相机系列优先，发完后恢复工厂实拍主题轮换">
         <table className="w-full text-sm">
-          <thead><tr><th className={th}>日期</th><th className={th}>每日 Short 主题</th><th className={th}>X300 系列</th></tr></thead>
+          <thead><tr><th className={th}>日期</th><th className={th}>类型</th><th className={th}>内容</th></tr></thead>
           <tbody>{d.upcoming.map((u) => (
             <tr key={u.date}>
               <td className={`${td} whitespace-nowrap text-[13px] text-gray-500`}>{md(u.date)} 周{wk(u.date)}{u.date === today && <> <Tag tone="mute">今天</Tag></>}</td>
+              <td className={`${td} whitespace-nowrap`}>{u.kind === "x300" ? <Tag tone="warn">X300 系列</Tag> : <Tag tone="mute">工厂实拍</Tag>}</td>
               <td className={td}>{u.label}{u.done && <> <Tag tone="ok">已发</Tag></>}</td>
-              <td className={`${td} text-gray-700`}>{u.x300 ?? <span className="text-gray-300">—</span>}</td>
             </tr>
           ))}</tbody>
         </table>
@@ -183,7 +182,7 @@ function Dashboard({ d, now }: { d: OpsStatus; now: number }) {
         </table>
       </Section>
 
-      <Section title="VisionInt X300 推广系列" hint="预先做好的 10 集，按日期自动发">
+      <Section title="VisionInt X300 推广系列" hint={`共 ${d.x300.length} 集 · 每天发下一集未发的，计划日期仅供参考`}>
         <table className="w-full text-sm">
           <thead><tr><th className={th}>计划</th><th className={th}>标题</th><th className={`${th} text-right`}>播放</th><th className={th}>状态</th></tr></thead>
           <tbody>{d.x300.map((e) => {
@@ -193,7 +192,7 @@ function Dashboard({ d, now }: { d: OpsStatus; now: number }) {
                 <td className={`${td} whitespace-nowrap text-[13px] text-gray-500`}>{md(e.date)} 周{wk(e.date)}</td>
                 <td className={td}><PlayTitle title={e.title} src={e.video} /></td>
                 <td className={`${td} text-right tabular-nums`}>{v ? num(v.views) : <span className="text-gray-300">—</span>}</td>
-                <td className={td}>{e.posted ? <Tag tone="ok">已发 {fmt(e.posted, { hour: undefined, minute: undefined })}</Tag> : e.date < today ? <Tag tone="bad">逾期</Tag> : <Tag tone="mute">待发</Tag>}</td>
+                <td className={td}>{e.posted ? <Tag tone="ok">已发 {fmt(e.posted, { hour: undefined, minute: undefined })}</Tag> : <Tag tone="mute">待发</Tag>}</td>
               </tr>
             );
           })}</tbody>

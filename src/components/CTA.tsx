@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
 
@@ -47,6 +48,12 @@ export default function CTA({ variant }: { variant?: "x300" } = {}) {
             ? "Tell us your market, order type and estimated volume. We reply with pricing, MOQ and lead time."
             : t.subtitle}
         </p>
+        {x300 && (
+          <p className="-mt-4 mb-8 text-sm text-gray-400">
+            Distributor, brand or product company?{" "}
+            <Link href="/partners/visionint-x300" className="text-accent hover:underline">See the X300 partner program</Link>
+          </p>
+        )}
         <div className="bg-gray-800 rounded-lg p-8 text-left max-w-md mx-auto">
           {status === "success" ? (
             <div className="text-center py-4">

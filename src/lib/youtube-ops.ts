@@ -11,7 +11,7 @@ export type OpsStatus = {
   videos: OpsVideo[];
   daily: OpsDaily[];
   x300: OpsX300[];
-  upcoming: { date: string; theme: string; label: string; x300: string | null; done: boolean }[];
+  upcoming: { date: string; kind: "x300" | "daily"; theme?: string; label: string; done: boolean }[];
   runs: OpsRun[];
   runsError: string | null;
   footage: { clips: number; byCategory: Record<string, { clips: number; used: number; uses: number }> };
