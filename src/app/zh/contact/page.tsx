@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 const EMAIL = "collin.liu@sienovo.cn";
 const WHATSAPP = "+86 187 1869 9276";
 const WHATSAPP_URL = "https://wa.me/8618718699276";
-const WECHAT = "xinmai002leo";
+const WECHAT = "JYTech_China";
 
 const labels: ContactFormLabels = {
   name: "姓名",
