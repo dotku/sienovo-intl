@@ -129,7 +129,7 @@ export default function AdminSidebar({ email }: { email: string }) {
   }
 
   return (
-    <aside className="w-56 bg-gray-900 text-gray-300 flex flex-col shrink-0">
+    <aside className="sticky top-0 h-dvh w-56 bg-gray-900 text-gray-300 flex flex-col shrink-0">
       <div className="px-5 py-5 border-b border-gray-800">
         <Link href="/admin" className="text-lg font-bold text-white">
           {dict.admin?.title || "Sienovo Admin"}
