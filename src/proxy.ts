@@ -6,5 +6,5 @@ export async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/auth/:path*", "/admin/:path*", "/dashboard/:path*"],
+  matcher: ["/auth/:path*", "/admin/:path*", "/dashboard/:path*", "/marketing/:path*"],
 };
